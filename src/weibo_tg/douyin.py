@@ -295,6 +295,7 @@ class DouyinClient:
             created_at_raw=str(aweme.get("create_time") or ""),
             url=f"https://www.douyin.com/video/{post_id}",
             media=media,
+            hashtag=dict(self.config.hashtags).get(uid),
         )
 
     @staticmethod

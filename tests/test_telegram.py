@@ -4,7 +4,7 @@ import pytest
 import requests
 
 from weibo_tg.config import TelegramConfig
-from weibo_tg.models import RepostContent, WeiboPost
+from weibo_tg.models import DouyinPost, RepostContent, WeiboPost
 from weibo_tg.telegram import (
     TelegramClient,
     TelegramDeliveryRetryable,
@@ -28,8 +28,44 @@ def test_formats_repost_message():
     text = TelegramClient._format_post(post)
 
     assert "微博更新：@账号名" in text
+    assert "#账号名" in text.splitlines()
     assert "转发自：@原作者" in text
     assert text.endswith(post.url)
+
+
+def test_custom_hashtag_is_used_for_weibo_post():
+    post = WeiboPost(
+        post_id="500000000000002",
+        uid="1000000001",
+        author="我是狗头萝莉",
+        text="正文",
+        created_at=None,
+        created_at_raw="",
+        url="https://weibo.com/1000000001/abc",
+        hashtag="狗头萝莉",
+    )
+
+    assert "#狗头萝莉" in TelegramClient._format_post(post).splitlines()
+
+
+def test_hashtag_falls_back_to_sanitized_author_name():
+    post = DouyinPost(
+        post_id="200",
+        uid="account",
+        sec_uid="sec",
+        author="@狗狗 大罗莉",
+        text="正文",
+        created_at=None,
+        created_at_raw="",
+        url="https://www.douyin.com/video/200",
+    )
+
+    assert "#狗狗_大罗莉" in TelegramClient.format_post(post).splitlines()
+
+
+def test_hashtag_sanitizer_handles_unsafe_and_empty_values():
+    assert TelegramClient.format_hashtag("@狗头/萝莉 官方") == "狗头_萝莉_官方"
+    assert TelegramClient.format_hashtag("", "!!!") == "未知账号"
 
 
 def test_long_text_is_split_within_telegram_limit():

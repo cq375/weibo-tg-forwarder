@@ -151,6 +151,7 @@ DOUYIN_COOKIE=
 weibo:
   targets:
     - uid: "1000000001"    # 微博博主数字 UID 示例
+      hashtag: "自定义标签" # 选填；不填时自动使用当前博主的显示名
     - uid: "1000000002"
   poll_interval_seconds: 120
   poll_jitter_seconds: 60
@@ -159,6 +160,7 @@ douyin:
   targets:
     - uid: "example_user"  # 抖音号
       sec_uid: "MS4wLjABAAAA..." # 对应的 sec_uid（可通过 douyin-tg resolve 自动解析）
+      hashtag: "自定义标签" # 选填；不填时自动使用当前作者的显示名
   poll_interval_seconds: 180
   poll_jitter_seconds: 60
 
@@ -219,13 +221,13 @@ weibo-tg --config config.yml run
 
 | 配置节点 | 参数名 | 类型 | 默认值 | 作用说明 |
 | :--- | :--- | :--- | :--- | :--- |
-| **weibo** | `targets` | 列表 | - | 需要监控的微博博主列表，每个条目包含 `uid` |
+| **weibo** | `targets` | 列表 | - | 需要监控的微博博主列表，每个条目包含 `uid`，可选 `hashtag` 自定义检索标签；未填写时使用作者显示名 |
 | | `poll_interval_seconds` | 整数 | `120` | 轮询基础休眠间隔（秒） |
 | | `poll_jitter_seconds` | 整数 | `60` | 随机浮动延迟上限（秒），实际间隔为 interval ± jitter |
 | | `anonymous_retry_seconds`| 整数 | `86400` | 匿名接口封锁后的冷却恢复等待时间（秒） |
 | | `max_pages` | 整数 | `5` | 单次抓取最大回溯页数 |
 | | `request_timeout_seconds`| 整数 | `25` | 微博网络请求超时阈值（秒） |
-| **douyin** | `targets` | 列表 | - | 需要监控的抖音作者列表，包含 `uid` 与 `sec_uid` |
+| **douyin** | `targets` | 列表 | - | 需要监控的抖音作者列表，包含 `uid` 与 `sec_uid`，可选 `hashtag` 自定义检索标签；未填写时使用作者显示名 |
 | | `poll_interval_seconds` | 整数 | `120` | 抖音轮询基础休眠间隔（秒） |
 | | `poll_jitter_seconds` | 整数 | `60` | 抖音轮询随机浮动延迟（秒） |
 | | `max_pages` | 整数 | `2` | 单次抓取最大翻页数 |

@@ -329,6 +329,7 @@ class WeiboClient:
             )
 
         created_raw = str(mblog.get("created_at") or "")
+        hashtag = dict(self.config.hashtags).get(str(target_uid).strip())
         return WeiboPost(
             post_id=post_id,
             uid=uid,
@@ -339,6 +340,7 @@ class WeiboClient:
             url=post_url,
             media=self._extract_media(mblog),
             repost=repost,
+            hashtag=hashtag,
         )
 
     def _extract_full_text(self, mblog: dict[str, Any]) -> str:

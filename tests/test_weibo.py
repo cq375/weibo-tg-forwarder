@@ -51,6 +51,30 @@ def test_desktop_live_photo_downloads_still_and_motion_resource():
     assert post.media[1].urls[0].endswith("live-pic.mov")
 
 
+def test_normalized_weibo_post_uses_configured_hashtag():
+    weibo = WeiboClient(
+        WeiboConfig(
+            uids=("1000000001",),
+            cookie="",
+            poll_interval_seconds=90,
+            poll_jitter_seconds=20,
+            anonymous_retry_seconds=600,
+            max_pages=5,
+            request_timeout_seconds=10,
+            hashtags=(("1000000001", "狗头萝莉"),),
+        )
+    )
+    mblog = {
+        "idstr": "500000000000009",
+        "text": "带标签",
+        "user": {"idstr": "1000000001", "screen_name": "我是狗头萝莉"},
+    }
+
+    post = weibo._normalize_post(mblog, "1000000001")
+
+    assert post.hashtag == "狗头萝莉"
+
+
 def test_mobile_live_photo_list_is_matched_to_picture_id():
     mblog = {
         "idstr": "500000000000002",

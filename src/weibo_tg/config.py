@@ -21,6 +21,7 @@ class WeiboConfig:
     anonymous_retry_seconds: int
     max_pages: int
     request_timeout_seconds: int
+    hashtags: tuple[tuple[str, str], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -31,6 +32,7 @@ class DouyinConfig:
     poll_jitter_seconds: int
     max_pages: int
     request_timeout_seconds: int
+    hashtags: tuple[tuple[str, str], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -113,19 +115,31 @@ def load_config(path: str | Path) -> AppConfig:
     targets = weibo.get("targets", [])
     if not isinstance(targets, list):
         raise ConfigError("weibo.targets 必须是列表")
-    uids = tuple(
+    uids: tuple[str, ...] = tuple(
         str(item.get("uid", "")).strip()
         for item in targets
         if isinstance(item, dict) and str(item.get("uid", "")).strip()
     )
     if any(not uid.isdigit() for uid in uids):
         raise ConfigError("微博 UID 只能包含数字")
+    weibo_hashtags = tuple(
+        (
+            str(item.get("uid", "")).strip(),
+            str(item.get("hashtag", "")).strip(),
+        )
+        for item in targets
+        if isinstance(item, dict)
+        and str(item.get("uid", "")).strip()
+        and item.get("hashtag") is not None
+        and str(item.get("hashtag", "")).strip()
+    )
 
     douyin = _section(raw, "douyin")
     douyin_targets_raw = douyin.get("targets", [])
     if not isinstance(douyin_targets_raw, list):
         raise ConfigError("douyin.targets 必须是列表")
     douyin_targets: list[tuple[str, str]] = []
+    douyin_hashtags: list[tuple[str, str]] = []
     for item in douyin_targets_raw:
         if not isinstance(item, dict):
             continue
@@ -138,6 +152,10 @@ def load_config(path: str | Path) -> AppConfig:
         if not sec_uid:
             raise ConfigError(f"抖音账号 {uid} 缺少 sec_uid")
         douyin_targets.append((uid, sec_uid))
+        hashtag_value = item.get("hashtag")
+        hashtag = str(hashtag_value).strip() if hashtag_value is not None else ""
+        if hashtag:
+            douyin_hashtags.append((uid, hashtag))
     if not uids and not douyin_targets:
         raise ConfigError("至少需要配置一个微博 UID 或抖音账号")
 
@@ -193,6 +211,7 @@ def load_config(path: str | Path) -> AppConfig:
                 request_timeout_seconds=max(
                     5, int(weibo.get("request_timeout_seconds", 25))
                 ),
+                hashtags=weibo_hashtags,
             )
             if uids
             else None
@@ -211,6 +230,7 @@ def load_config(path: str | Path) -> AppConfig:
                 request_timeout_seconds=max(
                     5, int(douyin.get("request_timeout_seconds", 25))
                 ),
+                hashtags=tuple(douyin_hashtags),
             )
             if douyin_targets
             else None

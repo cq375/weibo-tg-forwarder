@@ -96,6 +96,34 @@ service: {}
     assert config.douyin.cookie == "ttwid=persisted"
 
 
+def test_loads_optional_hashtags_for_weibo_and_douyin(tmp_path):
+    config_file = tmp_path / "config.yml"
+    config_file.write_text(
+        """
+weibo:
+  targets:
+    - uid: "1000000001"
+      hashtag: "狗头萝莉"
+douyin:
+  targets:
+    - uid: "abc"
+      sec_uid: "MS4wLjABAAAAtarget"
+      hashtag: "抖音作者"
+telegram: {}
+storage: {}
+service: {}
+""",
+        encoding="utf-8",
+    )
+
+    config = load_config(config_file)
+
+    assert config.weibo is not None
+    assert config.weibo.hashtags == (("1000000001", "狗头萝莉"),)
+    assert config.douyin is not None
+    assert config.douyin.hashtags == (("abc", "抖音作者"),)
+
+
 def test_weibo_command_rejects_douyin_only_config(tmp_path):
     from weibo_tg.cli import _require_weibo
     from weibo_tg.config import ConfigError

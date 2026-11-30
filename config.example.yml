@@ -1,6 +1,7 @@
 weibo:
   targets:
     - uid: "1000000001"
+      hashtag: "账号标签"
     - uid: "1000000002"
   poll_interval_seconds: 120
   poll_jitter_seconds: 60
@@ -12,6 +13,7 @@ douyin:
   targets:
     - uid: "123456789"
       sec_uid: "MS4wLjABAAAA..."
+      hashtag: "账号标签"
   poll_interval_seconds: 120
   poll_jitter_seconds: 60
   max_pages: 2

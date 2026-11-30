@@ -134,6 +134,41 @@ def test_normalizes_image_album_and_live_video(monkeypatch):
     assert post.media[2].filename_hint == "image-02"
 
 
+def test_normalized_douyin_post_uses_configured_hashtag(monkeypatch):
+    douyin = DouyinClient(
+        DouyinConfig(
+            targets=(("test-user", "MS4wLjABAAAAtarget"),),
+            cookie="",
+            poll_interval_seconds=180,
+            poll_jitter_seconds=60,
+            max_pages=2,
+            request_timeout_seconds=10,
+            hashtags=(("test-user", "抖音标签"),),
+        )
+    )
+    monkeypatch.setattr(
+        douyin,
+        "_get_signed_json",
+        lambda _endpoint, _params, **_kwargs: {
+            "status_code": 0,
+            "aweme_list": [
+                {
+                    "aweme_id": "201",
+                    "author": {
+                        "sec_uid": "MS4wLjABAAAAtarget",
+                        "nickname": "目标作者",
+                    },
+                    "video": {"play_addr": {"url_list": ["https://cdn/video.mp4"]}},
+                }
+            ],
+        },
+    )
+
+    post = douyin.fetch_page("test-user", 1)[0]
+
+    assert post.hashtag == "抖音标签"
+
+
 def test_cookie_is_preferred_and_anonymous_is_fallback(monkeypatch):
     douyin = client(cookie="sessionid=secret")
     calls = []

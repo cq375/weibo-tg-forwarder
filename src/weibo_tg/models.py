@@ -32,6 +32,7 @@ class WeiboPost:
     url: str
     media: list[MediaItem] = field(default_factory=list)
     repost: RepostContent | None = None
+    hashtag: str | None = None
 
 
 @dataclass
@@ -45,6 +46,7 @@ class DouyinPost:
     created_at_raw: str
     url: str
     media: list[MediaItem] = field(default_factory=list)
+    hashtag: str | None = None
 
 
 Post = WeiboPost | DouyinPost

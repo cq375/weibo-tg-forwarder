@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import io
 import json
+import re
 import struct
 import logging
 import threading
@@ -736,6 +737,7 @@ class TelegramClient:
     @staticmethod
     def _format_weibo_post(post: WeiboPost) -> str:
         lines = [f"微博更新：@{post.author}"]
+        lines.append(f"#{TelegramClient.format_hashtag(post.hashtag, post.author)}")
         timestamp = TelegramClient._format_time(post.created_at, post.created_at_raw)
         if timestamp:
             lines.append(f"时间：{timestamp}")
@@ -748,11 +750,27 @@ class TelegramClient:
     @staticmethod
     def _format_douyin_post(post: DouyinPost) -> str:
         lines = [f"抖音更新：@{post.author}"]
+        lines.append(f"#{TelegramClient.format_hashtag(post.hashtag, post.author)}")
         timestamp = TelegramClient._format_time(post.created_at, post.created_at_raw)
         if timestamp:
             lines.append(f"时间：{timestamp}")
         lines.extend(["", post.text or "（无文字内容）", "", f"原文：{post.url}"])
         return "\n".join(lines).strip()
+
+    @staticmethod
+    def format_hashtag(value: str | None, fallback: str = "") -> str:
+        source = str(value or "").strip() or str(fallback or "").strip()
+        source = source.lstrip("@")
+        normalized = "".join(
+            character
+            if character.isalnum() or character == "_"
+            else "_"
+            for character in source
+        )
+        normalized = re.sub(r"_+", "_", normalized).strip("_")
+        if not normalized:
+            normalized = "未知账号"
+        return normalized[:64].rstrip("_") or "未知账号"
 
     @staticmethod
     def _format_post(post: WeiboPost) -> str:
