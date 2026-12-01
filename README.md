@@ -215,6 +215,39 @@ weibo-tg --config config.yml run
 
 ---
 
+### 本机大文件上传（可选）
+
+Telegram Bot API 无法直接上传大型直播回放。需要把本地原片一次性传到频道时，
+可让 Mac 使用自己的 Telegram 用户账号通过 MTProto 上传；文件不会经过服务器：
+
+```bash
+# Telethon、二维码和项目命令
+pip install -e '.[mtproto]'
+
+# 首次配置：从 https://my.telegram.org 获取 API ID 和 API Hash
+telegram-live-upload configure
+
+# 使用 Telegram 手机客户端扫码；不会保存账号密码或两步验证密码
+telegram-live-upload login
+
+# 检查账号、频道、磁盘和待传文件
+telegram-live-upload doctor
+telegram-live-upload list --limit 10
+
+# 默认只上传最新 1 条，并在成功后保留原片
+telegram-live-upload upload --limit 1
+```
+
+也可以直接双击项目根目录的 `telegram-live-upload.command`，使用中文菜单完成
+配置、扫码、检查和上传。
+
+确认第一条在 Telegram 中可以正常播放后，再按需要批量上传。`--limit 0` 表示处理
+全部待传文件；默认不会删除原片，只有明确加入 `--delete-after-upload` 才会清理。
+如果本机访问 Telegram 必须经过代理，可临时设置
+`TELEGRAM_PROXY=http://127.0.0.1:10808`。
+
+---
+
 ## ⚙️ 完整配置项详细说明
 
 下表列出 `config.yml` 的全部支持配置参数及其功能：
@@ -328,6 +361,7 @@ weibo-tg-forwarder/
 │   ├── douyin_service.py     # 抖音长轮询监控服务
 │   ├── media.py              # 异步高并发媒体下载与规范化处理
 │   ├── telegram.py           # Telegram API 客户端、Live Photo 画廊组装与视频自适应
+│   ├── live_uploader.py      # 本机 Telegram 用户账号大文件上传工具
 │   ├── state.py              # SQLite 幂等去重与状态记录管理
 │   └── cookie_refresh.py     # Playwright 无头浏览器扫码与沙箱自愈
 └── tests/                    # 完整自动化测试套件（75 项全量通过）
