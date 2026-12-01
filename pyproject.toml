@@ -35,7 +35,7 @@ dev = [
 ]
 douyin = [
   "f2 @ git+https://github.com/Johnserf-Seed/f2.git@f6be8c0ffba9a127075bbeafe4838716650b6325",
-  "cryptography==48.0.1",
+  "cryptography==50.0.0",
 ]
 
 [project.urls]
