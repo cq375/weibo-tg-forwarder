@@ -8,7 +8,7 @@
 
 [![CI](https://github.com/cq375/weibo-tg-forwarder/actions/workflows/ci.yml/badge.svg)](https://github.com/cq375/weibo-tg-forwarder/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](https://www.python.org/)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED.svg)](https://docs.docker.com/compose/)
 [![Release](https://img.shields.io/github/v/release/cq375/weibo-tg-forwarder)](https://github.com/cq375/weibo-tg-forwarder/releases)
 
@@ -56,6 +56,7 @@
 服务器需要安装：
 
 - Docker 与 Docker Compose
+- Python 3.11 或更高版本，仅本地开发时需要
 - 可以访问微博、抖音和 Telegram 的网络
 - 一个 Telegram Bot Token
 - 一个 Bot 有发布权限的目标频道
