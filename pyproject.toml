@@ -1,13 +1,25 @@
 [build-system]
-requires = ["setuptools>=69", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "weibo-tg-forwarder"
 version = "0.1.0"
-description = "监控微博并将新内容及媒体转发到 Telegram 频道"
+description = "监控微博与抖音账号，将文字、图片、Live Photo 和视频转发到 Telegram 频道"
 readme = "README.md"
 requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["telegram", "weibo", "douyin", "live-photo", "media"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Communications :: Chat",
+]
 dependencies = [
   "Pillow>=10.0,<12",
   "playwright==1.61.0",
@@ -17,11 +29,20 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<9"]
+dev = [
+  "build>=1.2,<2",
+  "pytest>=8,<9",
+]
 douyin = [
   "f2 @ git+https://github.com/Johnserf-Seed/f2.git@f6be8c0ffba9a127075bbeafe4838716650b6325",
   "cryptography==48.0.1",
 ]
+
+[project.urls]
+Homepage = "https://github.com/cq375/weibo-tg-forwarder"
+Documentation = "https://github.com/cq375/weibo-tg-forwarder/tree/main/docs"
+Issues = "https://github.com/cq375/weibo-tg-forwarder/issues"
+Changelog = "https://github.com/cq375/weibo-tg-forwarder/blob/main/CHANGELOG.md"
 
 [project.scripts]
 weibo-tg = "weibo_tg.cli:main"

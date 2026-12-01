@@ -5,6 +5,8 @@ __pycache__/
 .idea/
 .DS_Store
 .coverage
+coverage.xml
+htmlcov/
 .env
 config.yml
 data/

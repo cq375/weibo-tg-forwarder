@@ -1,8 +1,11 @@
 weibo:
   targets:
+    # 微博数字 UID。hashtag 会追加到转发正文，方便在频道内搜索。
     - uid: "1000000001"
       hashtag: "账号标签"
     - uid: "1000000002"
+
+  # 建议生产环境保持 2 分钟基础间隔，并加入随机浮动。
   poll_interval_seconds: 120
   poll_jitter_seconds: 60
   anonymous_retry_seconds: 86400
@@ -11,6 +14,7 @@ weibo:
 
 douyin:
   targets:
+    # sec_uid 可通过 `douyin-tg resolve <抖音号或主页链接>` 获取。
     - uid: "123456789"
       sec_uid: "MS4wLjABAAAA..."
       hashtag: "账号标签"
@@ -22,6 +26,7 @@ douyin:
 telegram:
   api_base: "https://api.telegram.org"
   request_timeout_seconds: 90
+  # true 时，告警和微博登录二维码也会发到转发频道。
   notifications_use_channel: true
 
 storage:
@@ -35,6 +40,7 @@ storage:
   max_download_megabytes: 2000
 
 service:
+  # seed：首次运行只登记现有作品；forward_latest：立即补发当前最新一条。
   bootstrap_mode: "seed"
   alert_after_consecutive_failures: 3
   alert_repeat_seconds: 21600

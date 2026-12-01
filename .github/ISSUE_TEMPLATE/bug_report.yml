@@ -1,0 +1,81 @@
+name: Bug report
+description: Report a reproducible bug without sharing credentials.
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include Bot Tokens, Cookies, private channel IDs, server addresses, or unredacted logs.
+        Security vulnerabilities must be reported privately through the Security page.
+
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: Which release, tag, or commit are you running?
+      placeholder: v0.1.0 or commit hash
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Weibo fetch
+        - Douyin fetch
+        - Media download
+        - Telegram delivery
+        - Cookie refresh
+        - Docker deployment
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the actual and expected behavior.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      placeholder: |
+        1. Configure...
+        2. Run...
+        3. Observe...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted logs
+      description: Remove secrets, IDs, URLs, and personal data before pasting logs.
+      render: shell
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, Python version, and Docker version.
+      placeholder: Debian 12, Python 3.12, Docker 28
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I removed all credentials and private identifiers from this report.
+          required: true
+        - label: I searched existing issues for the same problem.
+          required: true

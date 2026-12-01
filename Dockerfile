@@ -16,7 +16,7 @@ RUN apt-get update \
     && rm -f /tmp/chrome-linux64.zip \
     && find /opt/chrome-for-testing/chrome-linux64 -maxdepth 1 -type f -name "chrome*" -exec chmod 755 {} +
 
-COPY pyproject.toml README.md ./
+COPY pyproject.toml README.md LICENSE ./
 COPY src ./src
 RUN pip install --no-cache-dir '.[douyin]'
 
