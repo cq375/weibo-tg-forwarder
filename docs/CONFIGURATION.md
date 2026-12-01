@@ -25,7 +25,7 @@ service:
 
 微博或抖音可以只启用一个，但两者不能同时为空。
 
-完整安装包含抖音依赖，需要 Python 3.11 或更高版本。生产环境直接使用 Docker 时不需要在宿主机安装 Python。
+完整安装包含抖音依赖，需要 Python 3.11 或更高版本。生产环境直接使用 Docker 时不需要在宿主机安装 Python。新版抖音依赖提供 Linux 与 Apple Silicon macOS 安装包；Intel Mac 本地开发建议只安装微博依赖，抖音部分通过 Docker 运行。
 
 ## 环境变量
 

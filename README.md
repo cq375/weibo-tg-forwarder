@@ -254,6 +254,14 @@ pytest -q
 weibo-tg --config config.yml doctor
 ```
 
+上面的完整依赖适用于 Linux 和 Apple Silicon macOS。Intel Mac 如果安装抖音依赖时提示无法构建 `cryptography`，可以本地只开发微博部分：
+
+```bash
+pip install -e '.[dev]'
+```
+
+抖音部分请使用 Docker 或支持的 Linux 服务器运行。
+
 提交代码前请确认没有把 `.env`、`config.yml`、Cookie、Bot Token、频道日志或用户媒体加入 Git。
 
 ## 许可证与声明
