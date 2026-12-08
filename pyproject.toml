@@ -34,7 +34,7 @@ dev = [
   "pytest>=8,<10",
 ]
 douyin = [
-  "cryptography==50.0.2",
+  "cryptography==51.0.1",
   "f2 @ git+https://github.com/Johnserf-Seed/f2.git@f6be8c0ffba9a127075bbeafe4838716650b6325",
 ]
 
